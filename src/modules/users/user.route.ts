@@ -1,0 +1,19 @@
+import express, { Request, Response } from "express";
+import { pool } from "../../config/db";
+import { userControllers } from "./user.controller";
+
+const router = express.Router()
+
+// user post route
+router.post("/", userControllers.createUser)
+
+// user get route
+router.get('/', userControllers.getUser)
+
+router.get('/:id', userControllers.getSingleUser)
+
+router.put('/:id', userControllers.updateUser)
+
+router.delete('/:id', userControllers.deleteUser)
+
+export const userRoutes = router
